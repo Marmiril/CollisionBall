@@ -1,0 +1,267 @@
+﻿<Window x:Class="Collision.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Collision"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="550" Width="800"
+        ResizeMode="NoResize"
+        UseLayoutRounding="True">
+
+    <Grid Background="#12151B">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Mensaje y contador. -->
+        <StackPanel Grid.Row="0"
+                    Orientation="Horizontal"
+                    Margin="12,8,12,0">
+
+            <TextBlock x:Name="LblTiempo"
+                       Text="03:00"
+                       FontSize="16"
+                       FontWeight="Bold"
+                       Foreground="White"
+                       Margin="6,0,10,0"/>
+
+            <TextBlock x:Name="LblVidas"
+                       Text="Vidas: 3"
+                       FontSize="16"
+                       Foreground="#CE9178"
+                       Margin="0,0,10,0"/>
+            <TextBlock x:Name="LblAciertos"
+                       Text="Aciertos: 0"
+                       Foreground="#9CDCFE"
+                       FontSize="16"
+                       Margin="0,0,10,0"/>
+            <TextBlock x:Name="LblEstado"
+                       Text="Arrastra la bolita hasta la casilla"
+                       Foreground="#D7E1EC"
+                       FontSize="16"/>
+
+        </StackPanel>
+
+        <Canvas x:Name="Lienzo"
+                Grid.Row="1"
+                Width="800"
+                Height="500"
+                ClipToBounds="True"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Margin="12"
+                SnapsToDevicePixels="True">
+
+            <Rectangle x:Name="Casilla"
+                       Width="120"
+                       Height="80"
+                       Fill="#203A30"
+                       Stroke="#3BAF7A"
+                       StrokeThickness="2" Canvas.Left="645" Canvas.Top="386"/>
+
+            <Button x:Name="BtnRestart"
+                    Content="Reiniciar"
+                    Canvas.Left="370"
+                    Canvas.Top="250"
+                    Width="70"
+                    Height="55"
+                    Visibility="Collapsed"   
+                    Click="BtnRestart_Click"/>
+
+
+            <Ellipse x:Name="Bola"
+                     Width="25"
+                     Height="25"
+                     Fill="#4FACFE"
+                     Stroke="#2F6FB0"
+                     StrokeThickness="2"
+                     Cursor="Hand"/>
+
+            <Rectangle x:Name="Muro1"
+                       Tag="Muro"
+                       Width="180"
+                       Height="20"
+                       Fill="Gray"
+                       Visibility="Collapsed"
+                       Canvas.Left="530"
+                       Canvas.Top="310"/>
+            <!--
+
+            <Rectangle x:Name="Muro2"
+                       Tag="Muro"
+                       Width="20"
+                       Height="100"
+                       Fill="Tomato"
+                       Visibility="Collapsed"
+                       Canvas.Left="460"
+                       Canvas.Top="366"/>
+
+            <Rectangle x:Name="Muro3"
+                       Tag="Muro"
+                       Width="100"
+                       Height="20"
+                       Fill="LemonChiffon"
+                       Visibility="Collapsed"  
+                       Canvas.Left="370"
+                       Canvas.Top="310"/>
+
+            <Rectangle x:Name="Muro4"
+                       Tag="Muro"
+                       Width="100"
+                       Height="20"
+                       Fill="Red"
+                       Visibility="Collapsed"
+                       Canvas.Left="460"
+                       Canvas.Top="230"/>
+
+            <Rectangle x:Name="Muro5"
+                       Tag="Muro"
+                       Width="100"
+                       Height="20"
+                       Fill="WhiteSmoke"
+                       Visibility="Collapsed" 
+                       Canvas.Left="690"
+                       Canvas.Top="250"/>
+
+            <Rectangle x:Name="Muro6"
+                       Tag="Muro"
+                       Width="20"
+                       Height="220"
+                       Fill="Pink"
+                       Visibility="Collapsed"
+                       Canvas.Left="338"
+                       Canvas.Top="61"/>
+
+            <Rectangle x:Name="Muro7"
+                       Tag="Muro"
+                       Width="100"
+                       Height="20"
+                       Visibility="Collapsed"
+                       Fill="DarkTurquoise"
+                       Canvas.Top="61"/>
+
+            <Rectangle x:Name="Muro8"
+                       Tag="Muro"
+                       Width="20"
+                       Height="150"
+                       Fill="DodgerBlue"
+                       Visibility="Collapsed"
+                       Canvas.Left="175"
+                       Canvas.Top="10"/>
+
+            <Rectangle x:Name="Muro9"
+                       Tag="Muro"
+                       Width="100"
+                       Height="20"
+                       Fill="ForestGreen"
+                       Visibility="Collapsed" 
+                       Canvas.Left="70"
+                       Canvas.Top="151"/>
+
+            <Rectangle x:Name="Muro10"
+                       Tag="Muro"
+                       Width="100"
+                       Height="20"
+                       Fill="Bisque"
+                       Visibility="Collapsed"
+                       Canvas.Left="10"
+                       Canvas.Top="220"/>
+
+            <Rectangle x:Name="Muro11"
+                      Tag="Muro"
+                      Width="20"
+                      Height="220"
+                      Fill="PaleVioletRed"
+                      Visibility="Collapsed"
+                      Canvas.Left="224"
+                      Canvas.Top="206"/>
+
+            <Rectangle x:Name="Muro12"
+                      Tag="Muro"
+                      Width="20"
+                      Height="220"
+                      Fill="Firebrick"
+                      Visibility="Collapsed"
+                      Canvas.Left="303"
+                      Canvas.Top="270"/>
+
+
+            <Rectangle x:Name="Muro13"
+                      Tag="Muro"
+                      Width="120"
+                      Height="20"
+                      Fill="PapayaWhip"
+                      Visibility="Collapsed"
+                      Canvas.Left="175"
+                      Canvas.Top="171"/>
+
+            <Rectangle x:Name="Muro14"
+                      Tag="Muro"
+                      Width="120"
+                      Height="20"
+                      Fill="PapayaWhip"
+                      Visibility="Collapsed"
+                      Canvas.Left="99"
+                      Canvas.Top="306"/>
+
+            <Rectangle x:Name="Muro15"
+                       Tag="Muro"
+                       Width="20"
+                       Height="100"
+                       Fill="HotPink"
+                       Visibility="Collapsed"
+                       Canvas.Left="110"
+                       Canvas.Top="386"/>
+
+            <Rectangle x:Name="Muro16"
+                       Tag="Muro"
+                       Width="20"
+                       Height="150"
+                       Fill="Magenta"
+                       Visibility="Collapsed"
+                       Canvas.Left="434"/>
+
+            <Rectangle x:Name="Muro17"
+                       Tag="Muro"
+                       Width="100"
+                       Height="20"
+                       Fill="LawnGreen"
+                       Visibility="Collapsed"
+                       Canvas.Left="496"
+                       Canvas.Top="360"/>
+
+            <Rectangle x:Name="Muro18"
+                       Tag="Muro"
+                       Width="20"
+                       Height="220"
+                       Fill="DeepSkyBlue"
+                       Visibility="Collapsed"
+                       Canvas.Left="565"
+                       Canvas.Top="85"/>
+
+            <Rectangle x:Name="Muro20"
+                       Tag="Muro"
+                       Width="180"
+                       Height="20"
+                       Fill="Black"
+                       Visibility="Collapsed"
+                       Canvas.Left="620"
+                       Canvas.Top="181"/> -->
+
+            <TextBlock x:Name="LblVictoria"
+                       Text="Victoria ¡Enhorabuena!"
+                       FontSize="16"
+                       FontWeight="Bold"
+                       Foreground="Gold"
+                       Visibility="Collapsed" 
+                       Canvas.Left="314"
+                       Canvas.Top="174"/>
+
+
+
+        </Canvas>
+
+    </Grid>
+</Window>
